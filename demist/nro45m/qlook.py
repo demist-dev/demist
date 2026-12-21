@@ -62,6 +62,8 @@ def otf(
     arrays: Sequence[Array] = ("A1",),
     chan_binning: int = 8,
     time_binning: int = 5,
+    wind_direction_ranges: Sequence[Range] = ((None, None),),
+    wind_speed_ranges: Sequence[Range] = ((None, None),),
     # options for the PolyFit analysis
     polyfit_degree: int = 1,
     polyfit_ranges: Sequence[Range] = ((None, None),),
@@ -96,6 +98,8 @@ def otf(
         arrays: Array names to read (A1-A32).
         chan_binning: Number of channels to bin together.
         time_binning: Number of time samples to bin together.
+        wind_direction_ranges: Wind direction ranges in deg to use for the whole analysis.
+        wind_speed_ranges: Wind speed ranges in m/s to use for the whole analysis.
         polyfit_degree: Degree of polynomial for the PolyFit analysis.
         polyfit_ranges: Frequency ranges in GHz to use for the PolyFit analysis.
         demist_iterations: Number of maximum iterations for the DE:MIST analysis.
@@ -137,6 +141,8 @@ def psw(
     arrays: Sequence[Array] = ("A1",),
     chan_binning: int = 8,
     time_binning: int = 5,
+    wind_direction_ranges: Sequence[Range] = ((None, None),),
+    wind_speed_ranges: Sequence[Range] = ((None, None),),
     # options for the PolyFit analysis
     polyfit_degree: int = 1,
     polyfit_ranges: Sequence[Range] = ((None, None),),
@@ -173,6 +179,8 @@ def psw(
         arrays: Array names to read (A1-A32).
         chan_binning: Number of channels to bin together.
         time_binning: Number of time samples to bin together.
+        wind_direction_ranges: Wind direction ranges in deg to use for the whole analysis.
+        wind_speed_ranges: Wind speed ranges in m/s to use for the whole analysis.
         polyfit_degree: Degree of polynomial for the PolyFit analysis.
         polyfit_ranges: Frequency ranges in GHz to use for the PolyFit analysis.
         demist_iterations: Number of maximum iterations for the DE:MIST analysis.
@@ -229,6 +237,8 @@ def psw(
         total=len(logs) * len(arrays),
     ) as bar:
         analysis_ranges = Any(NDRange(*args) for args in analysis_ranges)
+        wind_direction_ranges = Any(NDRange(*args) for args in wind_direction_ranges)
+        wind_speed_ranges = Any(NDRange(*args) for args in wind_speed_ranges)
         Ps: list[xr.DataArray] = []
 
         for log, array in product(logs, arrays):
@@ -244,6 +254,17 @@ def psw(
             is_off = (P.state == "OFF") & (P.beam != 1)
             P.state[is_on] = "OFF"
             P.state[is_off] = "ON"
+
+            # filter scans by wind speed and direction
+            is_valid_wind = (
+                (
+                    (P.wind_direction == wind_direction_ranges)
+                    & (P.wind_speed == wind_speed_ranges)
+                )
+                .groupby("scan")
+                .map(lambda da: xr.full_like(da, da.all()))
+            )
+            P = P.sel(time=(P.state == "R") | is_valid_wind)
 
             Ps.append(P)
             bar.update(1)
@@ -447,8 +468,14 @@ def cov(da: xr.DataArray, /) -> xr.DataArray:
 
 
 def edgena(da: xr.DataArray, /) -> xr.DataArray:
-    """Set the edge time samples to N/A (for plotting)."""
-    index = {"time": da.time[[0, -1]]}
+    """Set the edge and gap-adjacent time samples to N/A (for plotting)."""
+    da = da.copy()
+    is_edge = np.zeros(da.sizes["time"], dtype=bool)
+    is_edge[[0, -1]] = True
+    is_edge[:-1] |= da.scan.diff("time") > 1
+    is_edge[1:] |= da.scan.diff("time") > 1
+
+    index = {"time": is_edge}
     da.loc[index] = np.nan
     da.pressure.loc[index] = np.nan
     da.temperature.loc[index] = np.nan
