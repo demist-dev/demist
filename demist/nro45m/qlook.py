@@ -1,14 +1,14 @@
 __all__ = ["otf", "psw"]
 
 # standard library
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator
 from contextlib import contextmanager
-from itertools import product
 from json import dumps
 from logging import DEBUG, getLogger
 from os import PathLike
 from pathlib import Path
 from textwrap import wrap
+from typing import get_args
 from warnings import catch_warnings, simplefilter
 
 # dependencies
@@ -19,7 +19,7 @@ import xarray as xr
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.figure import Figure
-from ndtools import Any, Range as NDRange
+from ndtools import Any as NDAny, Range as NDRange
 from tqdm import tqdm
 from .models import (
     fit_background,
@@ -57,95 +57,16 @@ def set_logger(debug: bool, /) -> Iterator[None]:
 
 def otf(
     *logs: PathLike[str] | str,
+    arrays: dict[str, tuple[Array, ...]],
     # options for reading SAM45 logs
-    analysis_ranges: Sequence[Range] = ((None, None),),
-    arrays: Sequence[Array] = ("A1",),
+    analysis_ranges: tuple[Range, ...] = ((None, None),),
     chan_binning: int = 8,
     time_binning: int = 5,
-    wind_direction_ranges: Sequence[Range] = ((None, None),),
-    wind_speed_ranges: Sequence[Range] = ((None, None),),
+    wind_direction_ranges: tuple[Range, ...] = ((None, None),),
+    wind_speed_ranges: tuple[Range, ...] = ((None, None),),
     # options for the PolyFit analysis
     polyfit_degree: int = 1,
-    polyfit_ranges: Sequence[Range] = ((None, None),),
-    # options for the DE:MIST analysis
-    demist_iterations: int = 100,
-    demist_threshold: float = 1e-4,
-    lowrank_components: int = 5,
-    lowrank_off_only: bool = False,
-    lowrank_per_array: bool = True,
-    lowrank_per_observation: bool = True,
-    sparse_per_array: bool = False,
-    sparse_per_observation: bool = False,
-    sparse_prefilter: int = 3,
-    sparse_threshold: float = 3.0,
-    # options for saving the quick-look results
-    detailed: bool = False,
-    figsize: tuple[float, float] = (10, 5),
-    label: str | None = None,
-    note: str | None = None,
-    overwrite: bool = False,
-    xlim: Range = (None, None),
-    ylim: Range = (None, None),
-    # options for displaying
-    debug: bool = False,
-    progress: bool = True,
-) -> Path:
-    """Quick-look at a DE:MIST on-the-fly (OTF) mapping observation.
-
-    Args:
-        *logs: Path(s) to SAM45 log(s).
-        analysis_ranges: Frequency ranges in GHz to use for the whole analysis.
-        arrays: Array names to read (A1-A32).
-        chan_binning: Number of channels to bin together.
-        time_binning: Number of time samples to bin together.
-        wind_direction_ranges: Wind direction ranges in deg to use for the whole analysis.
-        wind_speed_ranges: Wind speed ranges in m/s to use for the whole analysis.
-        polyfit_degree: Degree of polynomial for the PolyFit analysis.
-        polyfit_ranges: Frequency ranges in GHz to use for the PolyFit analysis.
-        demist_iterations: Number of maximum iterations for the DE:MIST analysis.
-        demist_threshold: Convergence threshold for the DE:MIST analysis.
-        lowrank_components: Number of components for low-rank model fitting.
-        lowrank_off_only: Whether to use only OFF samples for low-rank model fitting.
-        lowrank_per_array: Whether to fit low-rank model per array.
-        lowrank_per_observation: Whether to fit low-rank model per observation.
-        sparse_per_array: Whether to fit sparse model per array.
-        sparse_per_observation: Whether to fit sparse model per observation.
-        sparse_prefilter: Size of median filter for sparse model fitting.
-        sparse_threshold: Absolute S/N threshold for sparse model fitting.
-        detailed: Whether to save detailed information.
-        figsize: Size of the saved quick-look results.
-        label: Additional label for the file name of the saved quick-look results.
-        note: Additional note to add to the saved quick-look results.
-        overwrite: Whether to overwrite existing quick-look results.
-        xlim: X-axis limits for the saved quick-look results.
-        ylim: Y-axis limits for the saved quick-look results.
-        debug: Whether to display debug information.
-        progress: Whether to display progress bar.
-
-    Returns:
-        Absolute path to the saved quick-look results.
-        If multiple logs are given, the first log's name will be used for saving.
-
-    """
-    with set_logger(debug):
-        for key, val in (params := locals().copy()).items():
-            LOGGER.debug(f"{key}: {val!r}")
-
-    raise NotImplementedError("This command is not yet implemented.")
-
-
-def psw(
-    *logs: PathLike[str] | str,
-    # options for reading SAM45 logs
-    analysis_ranges: Sequence[Range] = ((None, None),),
-    arrays: Sequence[Array] = ("A1",),
-    chan_binning: int = 8,
-    time_binning: int = 5,
-    wind_direction_ranges: Sequence[Range] = ((None, None),),
-    wind_speed_ranges: Sequence[Range] = ((None, None),),
-    # options for the PolyFit analysis
-    polyfit_degree: int = 1,
-    polyfit_ranges: Sequence[Range] = ((None, None),),
+    polyfit_ranges: tuple[Range, ...] = ((None, None),),
     # options for the DE:MIST analysis
     demist_iterations: int = 100,
     demist_threshold: float = 1e-4,
@@ -161,29 +82,31 @@ def psw(
     sparse_threshold: float = 3.0,
     # options for saving the quick-look results
     detailed: bool = False,
-    figsize: tuple[float, float] = (10, 5),
+    figsize: Range = (10, 5),
     label: str | None = None,
-    note: str | None = None,
     overwrite: bool = False,
     xlim: Range = (None, None),
     ylim: Range = (None, None),
-    # options for displaying
+    # options for displaying the quick-look results
     debug: bool = False,
     progress: bool = True,
 ) -> str:
-    """Quick-look at a DE:MIST position-switching (PSW) observation.
+    """Quick-look at a DE:MIST on-the-fly (OTF) mapping observation.
 
     Args:
         *logs: Path(s) to SAM45 log(s).
+        arrays: Array names to read (A1-A32) for each log.
+            Use 0-based log indices for specific logs (e.g., --arrays.0 A1 A2)
+            and "*" for all remaining logs (e.g., --arrays.'*' A1 A2 A3 A4).
+            If "*" is omitted, unspecified logs default to all arrays (A1-A32).
         analysis_ranges: Frequency ranges in GHz to use for the whole analysis.
-        arrays: Array names to read (A1-A32).
         chan_binning: Number of channels to bin together.
         time_binning: Number of time samples to bin together.
         wind_direction_ranges: Wind direction ranges in deg to use for the whole analysis.
         wind_speed_ranges: Wind speed ranges in m/s to use for the whole analysis.
         polyfit_degree: Degree of polynomial for the PolyFit analysis.
         polyfit_ranges: Frequency ranges in GHz to use for the PolyFit analysis.
-        demist_iterations: Number of maximum iterations for the DE:MIST analysis.
+        demist_iterations: Maximum number of iterations for the DE:MIST analysis.
         demist_threshold: Convergence threshold for the DE:MIST analysis.
         lowrank_components: Number of components for low-rank model fitting.
         lowrank_off_only: Whether to use only OFF samples for low-rank model fitting.
@@ -198,12 +121,95 @@ def psw(
         detailed: Whether to save detailed information.
         figsize: Size of the saved quick-look results.
         label: Additional label for the file name of the saved quick-look results.
-        note: Additional note to add to the saved quick-look results.
         overwrite: Whether to overwrite existing quick-look results.
         xlim: X-axis limits for the saved quick-look results.
         ylim: Y-axis limits for the saved quick-look results.
         debug: Whether to display debug information.
-        progress: Whether to display progress bar.
+        progress: Whether to display a progress bar.
+
+    Returns:
+        JSON string containing the absolute paths to the saved quick-look results.
+        If multiple logs are given, the first log name will be used for saving.
+
+    """
+    with set_logger(debug):
+        for key, val in (params := locals().copy()).items():
+            LOGGER.debug(f"{key}: {val!r}")
+
+    raise NotImplementedError("This command is not yet implemented.")
+
+
+def psw(
+    *logs: PathLike[str] | str,
+    arrays: dict[str, tuple[Array, ...]],
+    # options for reading SAM45 logs
+    analysis_ranges: tuple[Range, ...] = ((None, None),),
+    chan_binning: int = 8,
+    time_binning: int = 5,
+    wind_direction_ranges: tuple[Range, ...] = ((None, None),),
+    wind_speed_ranges: tuple[Range, ...] = ((None, None),),
+    # options for the PolyFit analysis
+    polyfit_degree: int = 1,
+    polyfit_ranges: tuple[Range, ...] = ((None, None),),
+    # options for the DE:MIST analysis
+    demist_iterations: int = 100,
+    demist_threshold: float = 1e-4,
+    lowrank_components: int = 5,
+    lowrank_off_only: bool = False,
+    lowrank_per_array: bool = True,
+    lowrank_per_observation: bool = True,
+    lowrank_per_scans: int | None = None,
+    sparse_per_array: bool = False,
+    sparse_per_observation: bool = False,
+    sparse_per_scans: int | None = None,
+    sparse_prefilter: int = 3,
+    sparse_threshold: float = 3.0,
+    # options for saving the quick-look results
+    detailed: bool = False,
+    figsize: Range = (10, 5),
+    label: str | None = None,
+    overwrite: bool = False,
+    xlim: Range = (None, None),
+    ylim: Range = (None, None),
+    # options for displaying the quick-look results
+    debug: bool = False,
+    progress: bool = True,
+) -> str:
+    """Quick-look at a DE:MIST position-switching (PSW) observation.
+
+    Args:
+        *logs: Path(s) to SAM45 log(s).
+        arrays: Array names to read (A1-A32) for each log.
+            Use 0-based log indices for specific logs (e.g., --arrays.0 A1 A2)
+            and "*" for all remaining logs (e.g., --arrays.'*' A1 A2 A3 A4).
+            If "*" is omitted, unspecified logs default to all arrays (A1-A32).
+        analysis_ranges: Frequency ranges in GHz to use for the whole analysis.
+        chan_binning: Number of channels to bin together.
+        time_binning: Number of time samples to bin together.
+        wind_direction_ranges: Wind direction ranges in deg to use for the whole analysis.
+        wind_speed_ranges: Wind speed ranges in m/s to use for the whole analysis.
+        polyfit_degree: Degree of polynomial for the PolyFit analysis.
+        polyfit_ranges: Frequency ranges in GHz to use for the PolyFit analysis.
+        demist_iterations: Maximum number of iterations for the DE:MIST analysis.
+        demist_threshold: Convergence threshold for the DE:MIST analysis.
+        lowrank_components: Number of components for low-rank model fitting.
+        lowrank_off_only: Whether to use only OFF samples for low-rank model fitting.
+        lowrank_per_array: Whether to fit low-rank model per array.
+        lowrank_per_observation: Whether to fit low-rank model per observation.
+        lowrank_per_scans: Number of consecutive scans to fit low-rank model independently.
+        sparse_per_array: Whether to fit sparse model per array.
+        sparse_per_observation: Whether to fit sparse model per observation.
+        sparse_per_scans: Number of consecutive scans to fit sparse model independently.
+        sparse_prefilter: Size of median filter for sparse model fitting.
+        sparse_threshold: Absolute S/N threshold for sparse model fitting.
+        detailed: Whether to save detailed information.
+        figsize: Size of the saved quick-look results.
+        label: Additional label for the file name of the saved quick-look results.
+        overwrite: Whether to overwrite existing quick-look results.
+        xlim: X-axis limits for the saved quick-look results.
+        ylim: Y-axis limits for the saved quick-look results.
+        debug: Whether to display debug information.
+        progress: Whether to display a progress bar.
 
     Returns:
         JSON string containing the absolute paths to the saved quick-look results.
@@ -217,9 +223,9 @@ def psw(
     if len(logs) == 0:
         raise ValueError("At least one SAM45 log must be given.")
     if len(logs) == 1:
-        name = f"{Path(logs[0]).name}.{'+'.join(arrays)}.qlook.psw"
+        name = f"{Path(logs[0]).name}.qlook.psw"
     else:
-        name = f"{Path(logs[0]).name}+.{'+'.join(arrays)}.qlook.psw"
+        name = f"{Path(logs[0]).name}+.qlook.psw"
 
     if label is not None:
         name = f"{name}.{label}"
@@ -230,18 +236,17 @@ def psw(
     if (results_pdf := Path(f"{name}.pdf")).exists() and not overwrite:
         raise FileExistsError(f"{results_pdf} already exists.")
 
+    log_array_units = list(to_log_array_units(logs, arrays))
+
     # Read SAM45 logs and arrays
     with tqdm(
         desc="Reading SAM45 logs/arrays",
         disable=not progress,
-        total=len(logs) * len(arrays),
+        total=len(log_array_units),
     ) as bar:
-        analysis_ranges = Any(NDRange(*args) for args in analysis_ranges)
-        wind_direction_ranges = Any(NDRange(*args) for args in wind_direction_ranges)
-        wind_speed_ranges = Any(NDRange(*args) for args in wind_speed_ranges)
         Ps: list[xr.DataArray] = []
 
-        for log, array in product(logs, arrays):
+        for log, array in log_array_units:
             P = read(
                 log,
                 array,
@@ -258,8 +263,8 @@ def psw(
             # filter scans by wind speed and direction
             is_valid_wind = (
                 (
-                    (P.wind_direction == wind_direction_ranges)
-                    & (P.wind_speed == wind_speed_ranges)
+                    (P.wind_direction == to_ndranges(wind_direction_ranges))
+                    & (P.wind_speed == to_ndranges(wind_speed_ranges))
                 )
                 .groupby("scan")
                 .map(lambda da: xr.full_like(da, da.all()))
@@ -270,7 +275,7 @@ def psw(
             bar.update(1)
 
         P = xr.concat(Ps, dim="time").sortby("time")
-        P = P.sel(chan=P.frequency == analysis_ranges)
+        P = P.sel(chan=P.frequency == to_ndranges(analysis_ranges))
 
     # Run PolyFit (conventional) analysis
     with tqdm(
@@ -286,7 +291,7 @@ def psw(
         T_poly = fit_polynomial(
             T,
             fit_degree=polyfit_degree,
-            fit_ranges=polyfit_ranges,
+            fit_ranges=to_ndranges(polyfit_ranges),
         )
         bar.update(1)
 
@@ -489,7 +494,7 @@ def plot_chanwise_info(
     *,
     T_demist: xr.DataArray,
     T_polyfit: xr.DataArray,
-    figsize: tuple[float, float],
+    figsize: Range,
 ) -> list[Figure]:
     """Plot channel-wise information (covariance matrices)."""
     figs: list[Figure] = []
@@ -545,7 +550,7 @@ def plot_cumulative_info(
     *,
     S_demist: xr.DataArray,
     S_polyfit: xr.DataArray,
-    figsize: tuple[float, float],
+    figsize: Range,
 ) -> Figure:
     """Plot cumulative information (noise level and maximum S/N)."""
     fig, axes = plt.subplots(1, 2, figsize=figsize)
@@ -616,7 +621,7 @@ def plot_cumulative_info(
 
 def plot_integrated_info(
     *,
-    figsize: tuple[float, float],
+    figsize: Range,
     horizontal: bool = True,
     S_demist: xr.DataArray,
     S_polyfit: xr.DataArray,
@@ -733,15 +738,15 @@ def plot_integrated_info(
 
 def plot_timewise_info(
     *,
-    figsize: tuple[float, float],
+    figsize: Range,
     T_demist: xr.DataArray,
     T_polyfit: xr.DataArray,
     T_sys: xr.DataArray,
 ) -> list[Figure]:
     """Plot time-wise information (time-frequency plots)."""
-    T_polyfit = T_polyfit.groupby(["array", "observation"]).apply(edgena)
-    T_demist = T_demist.groupby(["array", "observation"]).apply(edgena)
-    T_sys = T_sys.groupby(["array", "observation"]).apply(edgena)
+    T_polyfit = T_polyfit.groupby(["array", "observation"]).map(edgena)
+    T_demist = T_demist.groupby(["array", "observation"]).map(edgena)
+    T_sys = T_sys.groupby(["array", "observation"]).map(edgena)
     figs: list[Figure] = []
 
     fig, axes = plt.subplots(3, 1, figsize=figsize, sharex=True)
@@ -864,3 +869,21 @@ def tabulate_integrated_info(
             "Signal ranges (DE:MIST)": spec_demist.signal_ranges.values,
         },
     )
+
+
+def to_log_array_units(
+    logs: tuple[PathLike[str] | str, ...],
+    arrays: dict[str, tuple[Array, ...]],
+    /,
+) -> Iterator[tuple[Path, Array]]:
+    """Convert the given logs and arrays into log-array units."""
+    defaults = arrays.get("*", get_args(Array))
+
+    for index, log in enumerate(logs):
+        for array in arrays.get(str(index), defaults):
+            yield Path(log), array
+
+
+def to_ndranges(ranges: tuple[Range, ...], /) -> NDAny:
+    """Convert the given ranges into those compatible with arrays."""
+    return NDAny(NDRange(*args) for args in ranges)
