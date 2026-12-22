@@ -302,6 +302,7 @@ def psw(
         total=demist_iterations,
     ) as bar:
         X: xr.DataArray = np.log(-(P - P_cal) / P.temperature)
+        X_lowrank = X
         X_sparse = xr.zeros_like(X)
 
         for n in range(demist_iterations):
