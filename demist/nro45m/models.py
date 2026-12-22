@@ -12,13 +12,10 @@ from collections.abc import Sequence
 # dependencies
 import numpy as np
 import xarray as xr
-from ndtools import Any, Range as NDRange
+from ndtools import Any, Equatable, Range
 from scipy.ndimage import median_filter
 from sklearn.decomposition import TruncatedSVD
 from ..stats import mad, mean
-
-# type hints
-Range = tuple[float | None, float | None]
 
 # constants
 SIGMA_OVER_MAD = 1.4826
@@ -65,7 +62,7 @@ def fit_background(
     if groups:
         return (
             da.groupby(groups)
-            .apply(
+            .map(
                 fit_background,
                 args=(target,),
                 fit_per_array=False,
@@ -78,7 +75,7 @@ def fit_background(
     model = (
         da.sel(time=da.state == target)
         .groupby("scan")
-        .apply(mean, dim="time", keep_dims=True)
+        .map(mean, dim="time", keep_dims=True)
     )
 
     if model.sizes["time"] > 1:
@@ -187,7 +184,7 @@ def fit_lowrank(
     if groups:
         return (
             da.groupby(groups)
-            .apply(
+            .map(
                 fit_lowrank,
                 fit_components=fit_components,
                 fit_off_only=fit_off_only,
@@ -211,7 +208,7 @@ def fit_polynomial(
     fit_per_array: bool = True,
     fit_per_observation: bool = True,
     fit_per_scans: int | None = None,
-    fit_ranges: Sequence[Range] = ((None, None),),
+    fit_ranges: Equatable | None = None,
 ) -> xr.DataArray:
     """Fit polynomial model to a DataArray.
 
@@ -246,7 +243,7 @@ def fit_polynomial(
     if groups:
         return (
             da.groupby(groups)
-            .apply(
+            .map(
                 fit_polynomial,
                 fit_degree=fit_degree,
                 fit_per_array=False,
@@ -257,7 +254,9 @@ def fit_polynomial(
             .drop_vars("scanblock", errors="ignore")
         )
 
-    fit_ranges = Any(NDRange(*args) for args in fit_ranges)
+    if fit_ranges is None:
+        fit_ranges = Any([Range(None, None)])
+
     da_fit = da.sel(chan=da.frequency == fit_ranges)
     model = da_fit.polyfit("chan", fit_degree)
 
@@ -311,7 +310,7 @@ def fit_sparse(
     if groups:
         return (
             da.groupby(groups)
-            .apply(
+            .map(
                 fit_sparse,
                 fit_per_array=False,
                 fit_per_observation=False,

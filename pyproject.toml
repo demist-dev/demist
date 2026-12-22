@@ -1,7 +1,7 @@
 [project]
 name = "demist"
-version = "0.9.0"
-description = "DEcomposition of MIxed Signals for millimeter/submillimeter Telescopes"
+version = "0.10.0"
+description = "DEcomposition of MIxed signals for Single-dish Telescopes"
 readme = "README.md"
 keywords = [
     "astronomy",
@@ -13,9 +13,9 @@ keywords = [
     "single-dish",
     "submillimeter",
 ]
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
 dependencies = [
-    "fire>=0.7,<1.0",
+    "cyclopts>=4",
     "matplotlib>=3",
     "ndtools>=1",
     "numpy>=2",
@@ -29,11 +29,11 @@ dependencies = [
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
 [[project.authors]]

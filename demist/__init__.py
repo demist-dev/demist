@@ -1,9 +1,11 @@
 __all__ = ["cli", "nro45m", "stats"]
-__version__ = "0.9.0"
+__version__ = "0.10.0"
+
+# standard library
+from logging import basicConfig
 
 # dependencies
-from logging import basicConfig
-from fire import Fire
+from cyclopts import App, Parameter
 from . import nro45m, stats
 
 
@@ -13,14 +15,21 @@ def cli() -> None:
         datefmt="%Y-%m-%d %H:%M:%S",
         format="[%(asctime)s %(name)s %(funcName)s %(levelname)s] %(message)s",
     )
-
-    Fire(
-        {
-            "nro45m": {
-                "qlook": {
-                    "otf": nro45m.qlook.otf,
-                    "psw": nro45m.qlook.psw,
-                },
-            }
-        }
+    app = App(
+        name="demist",
+        default_parameter=Parameter(consume_multiple=True),
+        version=__version__,
     )
+    app_nro45m = App(
+        name="nro45m",
+        help="Analysis for Nobeyama 45m Telescope",
+    )
+    app_qlook = App(
+        name="qlook",
+        help="Analysis for a quick-look purpose",
+    )
+    app_qlook.command(nro45m.qlook.otf)
+    app_qlook.command(nro45m.qlook.psw)
+    app_nro45m.command(app_qlook)
+    app.command(app_nro45m)
+    app()

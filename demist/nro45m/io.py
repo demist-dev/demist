@@ -179,7 +179,7 @@ def read(
     dataarray = (
         dataarray.sel(time=dataarray.state != "ZERO")
         .groupby("state")
-        .apply(
+        .map(
             mean,
             dim={
                 "time": time_binning,

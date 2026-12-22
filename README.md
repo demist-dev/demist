@@ -6,7 +6,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.18511482-cornflowerblue?style=flat-square)](https://doi.org/10.5281/zenodo.18511482)
 [![Tests](https://img.shields.io/github/actions/workflow/status/demist-dev/demist/tests.yaml?label=Tests&style=flat-square)](https://github.com/demist-dev/demist/actions)
 
-DEcomposition of MIxed Signals for millimeter/submillimeter Telescopes
+DEcomposition of MIxed signals for Single-dish Telescopes
 
 ## Installation
 
@@ -19,7 +19,7 @@ pip install demist
 ### NRO 45m PSW (both ON-OFF and ON-ON)
 
 ```
-demist nro45m qlook psw /path/to/log --array A1,A3 --chan_binning 8 --polyfit_ranges [114.0,114.5],[115.5,116.0]
+demist nro45m qlook psw /path/to/log --arrays.* A1 A3
 ```
 
-See `demist nro45m qlook psw -- --help` for other options and their default values.
+See `demist nro45m qlook psw --help` for other options and their default values.
