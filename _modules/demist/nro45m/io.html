@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -26,47 +25,55 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
   
   <!-- So that users can add custom icons -->
-  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/demist/nro45m/io';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://demist-dev.github.io/demist/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
+  
+  
+  
   
   <dialog id="pst-search-dialog">
     
@@ -92,9 +99,9 @@
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -152,7 +159,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -182,11 +189,18 @@
       
         <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
       
         <div class="navbar-item"><ul class="navbar-icon-links"
     aria-label="Icon Links">
@@ -199,8 +213,7 @@
           
           
           
-          <a href="https://github.com/demist-dev/demist" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/demist-dev/demist" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -211,7 +224,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -232,7 +245,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -293,11 +306,18 @@
         
           <div class="navbar-item">
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button></div>
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
         
           <div class="navbar-item"><ul class="navbar-icon-links"
     aria-label="Icon Links">
@@ -310,8 +330,7 @@
           
           
           
-          <a href="https://github.com/demist-dev/demist" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
-            <span class="sr-only">GitHub</span></a>
+          <a href="https://github.com/demist-dev/demist" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -351,7 +370,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -378,7 +397,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for demist.nro45m.io</h1><div class="highlight"><pre>
-<span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Array&quot;</span><span class="p">,</span> <span class="s2">&quot;read&quot;</span><span class="p">]</span>
+<span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Array"</span><span class="p">,</span> <span class="s2">"read"</span><span class="p">]</span>
 
 <span class="c1"># standard library</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
@@ -394,16 +413,16 @@
 <span class="c1"># type hints</span>
 <span class="n">Array</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
     <span class="c1"># fmt: off</span>
-    <span class="s2">&quot;A1&quot;</span><span class="p">,</span> <span class="s2">&quot;A2&quot;</span><span class="p">,</span> <span class="s2">&quot;A3&quot;</span><span class="p">,</span> <span class="s2">&quot;A4&quot;</span><span class="p">,</span> <span class="s2">&quot;A5&quot;</span><span class="p">,</span> <span class="s2">&quot;A6&quot;</span><span class="p">,</span> <span class="s2">&quot;A7&quot;</span><span class="p">,</span> <span class="s2">&quot;A8&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;A9&quot;</span><span class="p">,</span> <span class="s2">&quot;A10&quot;</span><span class="p">,</span> <span class="s2">&quot;A11&quot;</span><span class="p">,</span> <span class="s2">&quot;A12&quot;</span><span class="p">,</span> <span class="s2">&quot;A13&quot;</span><span class="p">,</span> <span class="s2">&quot;A14&quot;</span><span class="p">,</span> <span class="s2">&quot;A15&quot;</span><span class="p">,</span> <span class="s2">&quot;A16&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;A17&quot;</span><span class="p">,</span> <span class="s2">&quot;A18&quot;</span><span class="p">,</span> <span class="s2">&quot;A19&quot;</span><span class="p">,</span> <span class="s2">&quot;A20&quot;</span><span class="p">,</span> <span class="s2">&quot;A21&quot;</span><span class="p">,</span> <span class="s2">&quot;A22&quot;</span><span class="p">,</span> <span class="s2">&quot;A23&quot;</span><span class="p">,</span> <span class="s2">&quot;A24&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;A25&quot;</span><span class="p">,</span> <span class="s2">&quot;A26&quot;</span><span class="p">,</span> <span class="s2">&quot;A27&quot;</span><span class="p">,</span> <span class="s2">&quot;A28&quot;</span><span class="p">,</span> <span class="s2">&quot;A29&quot;</span><span class="p">,</span> <span class="s2">&quot;A30&quot;</span><span class="p">,</span> <span class="s2">&quot;A31&quot;</span><span class="p">,</span> <span class="s2">&quot;A32&quot;</span><span class="p">,</span>
+    <span class="s2">"A1"</span><span class="p">,</span> <span class="s2">"A2"</span><span class="p">,</span> <span class="s2">"A3"</span><span class="p">,</span> <span class="s2">"A4"</span><span class="p">,</span> <span class="s2">"A5"</span><span class="p">,</span> <span class="s2">"A6"</span><span class="p">,</span> <span class="s2">"A7"</span><span class="p">,</span> <span class="s2">"A8"</span><span class="p">,</span>
+    <span class="s2">"A9"</span><span class="p">,</span> <span class="s2">"A10"</span><span class="p">,</span> <span class="s2">"A11"</span><span class="p">,</span> <span class="s2">"A12"</span><span class="p">,</span> <span class="s2">"A13"</span><span class="p">,</span> <span class="s2">"A14"</span><span class="p">,</span> <span class="s2">"A15"</span><span class="p">,</span> <span class="s2">"A16"</span><span class="p">,</span>
+    <span class="s2">"A17"</span><span class="p">,</span> <span class="s2">"A18"</span><span class="p">,</span> <span class="s2">"A19"</span><span class="p">,</span> <span class="s2">"A20"</span><span class="p">,</span> <span class="s2">"A21"</span><span class="p">,</span> <span class="s2">"A22"</span><span class="p">,</span> <span class="s2">"A23"</span><span class="p">,</span> <span class="s2">"A24"</span><span class="p">,</span>
+    <span class="s2">"A25"</span><span class="p">,</span> <span class="s2">"A26"</span><span class="p">,</span> <span class="s2">"A27"</span><span class="p">,</span> <span class="s2">"A28"</span><span class="p">,</span> <span class="s2">"A29"</span><span class="p">,</span> <span class="s2">"A30"</span><span class="p">,</span> <span class="s2">"A31"</span><span class="p">,</span> <span class="s2">"A32"</span><span class="p">,</span>
     <span class="c1"># fmt: on</span>
 <span class="p">]</span>
 
 <span class="c1"># constants</span>
-<span class="n">DATETIME_FORMAT</span> <span class="o">=</span> <span class="s2">&quot;%Y%m</span><span class="si">%d</span><span class="s2">%H%M%S.</span><span class="si">%f</span><span class="s2">&quot;</span>
-<span class="n">TIMEZONE_JST</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="s2">&quot;h&quot;</span><span class="p">)</span>
+<span class="n">DATETIME_FORMAT</span> <span class="o">=</span> <span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">%H%M%S.</span><span class="si">%f</span><span class="s2">"</span>
+<span class="n">TIMEZONE_JST</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="read">
@@ -415,25 +434,21 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">chan_binning</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">time_binning</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">chan_flip</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a SAM45 log to create a DataArray of an array.</span>
+<span class="w">    </span><span class="sd">"""Read a SAM45 log to create a DataArray of an array.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        log: Path to the SAM45 log.</span>
 <span class="sd">        array: Array name to read (A1-A32).</span>
 <span class="sd">        chan_binning: Number of channels to bin together.</span>
 <span class="sd">        time_binning: Number of time samples to bin together.</span>
-<span class="sd">        chan_flip: Whether to flip the channel order.</span>
-<span class="sd">            Note that this is a temporary workaround for reading SAM45 logs</span>
-<span class="sd">            with flipped channel order and will be removed in future versions.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        DataArray of the array.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">array</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">get_args</span><span class="p">(</span><span class="n">Array</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid array name: </span><span class="si">{</span><span class="n">array</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid array name: </span><span class="si">{</span><span class="n">array</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># read OBS information</span>
     <span class="n">obs</span> <span class="o">=</span> <span class="n">sam45</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">obs</span><span class="p">(</span><span class="n">log</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -441,127 +456,135 @@
 
     <span class="c1"># read DAT information</span>
     <span class="n">dat</span> <span class="o">=</span> <span class="n">sam45</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">dat</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
-    <span class="n">dat_index</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">&quot;cary_name&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">array</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="n">dat_index</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="s2">"cary_name"</span><span class="p">]</span> <span class="o">==</span> <span class="n">array</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
 
     <span class="c1"># calculate DataArray dimensions</span>
-    <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;cint_sttm&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)</span>
-    <span class="n">time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="o">~</span><span class="n">time</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\.&quot;</span><span class="p">),</span> <span class="n">time</span> <span class="o">+</span> <span class="s2">&quot;.0000&quot;</span><span class="p">)</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"cint_sttm"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="o">~</span><span class="n">time</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\."</span><span class="p">),</span> <span class="n">time</span> <span class="o">+</span> <span class="s2">".0000"</span><span class="p">)</span>
     <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">DATETIME_FORMAT</span><span class="p">)</span> <span class="o">-</span> <span class="n">TIMEZONE_JST</span>  <span class="c1"># UTC</span>
-    <span class="n">chan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;ichannel&quot;</span><span class="p">][</span><span class="n">obs_index</span><span class="p">])</span>  <span class="c1"># zero-based index</span>
+    <span class="n">chan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"ichannel"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">])</span>  <span class="c1"># zero-based index</span>
 
     <span class="c1"># calculate DataArray coordinates</span>
-    <span class="n">x_0</span><span class="p">,</span> <span class="n">x_1</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;dfqdat_ch&quot;</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># zero-based index</span>
-    <span class="n">y_0</span><span class="p">,</span> <span class="n">y_1</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;dfqdat_fq&quot;</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e-9</span>  <span class="c1"># GHz</span>
-    <span class="n">frequency</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_0</span> <span class="o">-</span> <span class="n">y_1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">x_0</span> <span class="o">-</span> <span class="n">x_1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">chan</span> <span class="o">-</span> <span class="n">x_0</span><span class="p">)</span> <span class="o">+</span> <span class="n">y_0</span>  <span class="c1"># GHz</span>
-    <span class="n">state</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;cscan_type&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">))</span>
-    <span class="n">state</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^([A-Z]+).*$&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;\1&quot;</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">center_frequency</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"dcent_freq"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span>  <span class="c1"># Hz</span>
+    <span class="n">center_frequency_cal</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"dfqdat_f0"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span>  <span class="c1"># Hz</span>
+
+    <span class="n">x_0</span><span class="p">,</span> <span class="n">x_1</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"dfqdat_ch"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># zero-based index</span>
+    <span class="n">y_0</span><span class="p">,</span> <span class="n">y_1</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"dfqdat_fq"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span>  <span class="c1"># Hz</span>
+    <span class="n">frequency_cal</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_0</span> <span class="o">-</span> <span class="n">y_1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">x_0</span> <span class="o">-</span> <span class="n">x_1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">chan</span> <span class="o">-</span> <span class="n">x_0</span><span class="p">)</span> <span class="o">+</span> <span class="n">y_0</span>  <span class="c1"># Hz</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">sideband</span> <span class="o">:=</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"csid_type"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">))</span> <span class="o">==</span> <span class="s2">"LSB"</span><span class="p">:</span>
+        <span class="n">frequency</span> <span class="o">=</span> <span class="n">center_frequency</span> <span class="o">+</span> <span class="p">(</span><span class="n">frequency_cal</span> <span class="o">-</span> <span class="n">center_frequency_cal</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">sideband</span> <span class="o">==</span> <span class="s2">"USB"</span><span class="p">:</span>
+        <span class="n">frequency</span> <span class="o">=</span> <span class="n">center_frequency</span> <span class="o">-</span> <span class="p">(</span><span class="n">frequency_cal</span> <span class="o">-</span> <span class="n">center_frequency_cal</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid sideband: </span><span class="si">{</span><span class="n">sideband</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">state</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"cscan_type"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">))</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^([A-Z]+).*$"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">state</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)</span>
 
     <span class="c1"># calculate DataArray data</span>
-    <span class="n">att</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">state</span> <span class="o">==</span> <span class="s2">&quot;R&quot;</span><span class="p">,</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;iary_ifatt&quot;</span><span class="p">][</span><span class="n">obs_index</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># dB</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;fary_data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="n">state</span> <span class="o">==</span> <span class="s2">&quot;ZERO&quot;</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">att</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="n">chan_flip</span><span class="p">:</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">att</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">state</span> <span class="o">==</span> <span class="s2">"R"</span><span class="p">,</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"iary_ifatt"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># dB</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"fary_data"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="n">state</span> <span class="o">==</span> <span class="s2">"ZERO"</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">att</span> <span class="o">/</span> <span class="mi">10</span><span class="p">))[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
 
     <span class="c1"># create DataArray</span>
     <span class="n">dataarray</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
         <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
-        <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;chan&quot;</span><span class="p">),</span>
+        <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"chan"</span><span class="p">),</span>
         <span class="n">coords</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;array&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
+            <span class="s2">"array"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
                 <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">array</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Array name&quot;</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Array name"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;beam&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;imlt_no&quot;</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Beam number&quot;</span><span class="p">},</span>
+            <span class="s2">"beam"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"imlt_no"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Beam number"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;chan&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;chan&quot;</span><span class="p">,</span>
+            <span class="s2">"chan"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"chan"</span><span class="p">,</span>
                 <span class="n">chan</span><span class="p">,</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Channel number&quot;</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Channel number"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;exposure&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;diptim&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Exposure time&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;s&quot;</span><span class="p">},</span>
+            <span class="s2">"exposure"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"diptim"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Exposure time"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"s"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;frequency&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;chan&quot;</span><span class="p">,</span>
-                <span class="n">frequency</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Rest frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;GHz&quot;</span><span class="p">},</span>
+            <span class="s2">"frequency"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"chan"</span><span class="p">,</span>
+                <span class="n">frequency</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-9</span><span class="p">,</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Rest frequency"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"GHz"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;observation&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;clog_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Observation ID&quot;</span><span class="p">},</span>
+            <span class="s2">"observation"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"clog_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Observation ID"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;pressure&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;dweather&quot;</span><span class="p">][:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Atmospheric pressure&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;hPa&quot;</span><span class="p">},</span>
+            <span class="s2">"pressure"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"dweather"</span><span class="p">][:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Atmospheric pressure"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"hPa"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;scan&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;iline_no&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Scan number&quot;</span><span class="p">},</span>
+            <span class="s2">"scan"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"iline_no"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Scan number"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
+            <span class="s2">"state"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
                 <span class="n">state</span><span class="p">,</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Scan state&quot;</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Scan state"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;dweather&quot;</span><span class="p">][:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">+</span> <span class="mf">273.15</span><span class="p">,</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Atmospheric temperature&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;K&quot;</span><span class="p">},</span>
+            <span class="s2">"temperature"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"dweather"</span><span class="p">][:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">+</span> <span class="mf">273.15</span><span class="p">,</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Atmospheric temperature"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"K"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
+            <span class="s2">"time"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
                 <span class="n">time</span><span class="p">,</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Observed time in UTC&quot;</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Observed time in UTC"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;vapor_pressure&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;dweather&quot;</span><span class="p">][:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Vapor pressure&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;hPa&quot;</span><span class="p">},</span>
+            <span class="s2">"vapor_pressure"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"dweather"</span><span class="p">][:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Vapor pressure"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"hPa"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;width&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;chan&quot;</span><span class="p">,</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">chan</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;dbechwid&quot;</span><span class="p">][</span><span class="n">obs_index</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1e-9</span><span class="p">,</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Channel width&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;GHz&quot;</span><span class="p">},</span>
+            <span class="s2">"width"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"chan"</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">chan</span><span class="p">),</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"dbechwid"</span><span class="p">][</span><span class="n">obs_index</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1e-9</span><span class="p">,</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Channel width"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"GHz"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;wind_direction&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;dweather&quot;</span><span class="p">][:,</span> <span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Wind direction&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;deg&quot;</span><span class="p">},</span>
+            <span class="s2">"wind_direction"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"dweather"</span><span class="p">][:,</span> <span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">,</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Wind direction"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"deg"</span><span class="p">},</span>
             <span class="p">),</span>
-            <span class="s2">&quot;wind_speed&quot;</span><span class="p">:</span> <span class="p">(</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">,</span>
-                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">&quot;dweather&quot;</span><span class="p">][:,</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
-                <span class="p">{</span><span class="s2">&quot;long_name&quot;</span><span class="p">:</span> <span class="s2">&quot;Wind speed&quot;</span><span class="p">,</span> <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="s2">&quot;m/s&quot;</span><span class="p">},</span>
+            <span class="s2">"wind_speed"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"time"</span><span class="p">,</span>
+                <span class="n">dat</span><span class="p">[</span><span class="n">dat_index</span><span class="p">][</span><span class="s2">"dweather"</span><span class="p">][:,</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+                <span class="p">{</span><span class="s2">"long_name"</span><span class="p">:</span> <span class="s2">"Wind speed"</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"m/s"</span><span class="p">},</span>
             <span class="p">),</span>
         <span class="p">},</span>
         <span class="n">attrs</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;object&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cobj_name&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
-            <span class="s2">&quot;observer&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cgroup&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
-            <span class="s2">&quot;project&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;cproject&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
+            <span class="s2">"object"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cobj_name"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
+            <span class="s2">"observer"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cgroup"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
+            <span class="s2">"project"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"cproject"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">str_</span><span class="p">)),</span>
         <span class="p">},</span>
     <span class="p">)</span>
 
     <span class="c1"># perform time and channel binning</span>
     <span class="n">dataarray</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">dataarray</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">dataarray</span><span class="o">.</span><span class="n">state</span> <span class="o">!=</span> <span class="s2">&quot;ZERO&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;state&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+        <span class="n">dataarray</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">dataarray</span><span class="o">.</span><span class="n">state</span> <span class="o">!=</span> <span class="s2">"ZERO"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"state"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">map</span><span class="p">(</span>
             <span class="n">mean</span><span class="p">,</span>
             <span class="n">dim</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="n">time_binning</span><span class="p">,</span>
-                <span class="s2">&quot;chan&quot;</span><span class="p">:</span> <span class="n">chan_binning</span><span class="p">,</span>
+                <span class="s2">"time"</span><span class="p">:</span> <span class="n">time_binning</span><span class="p">,</span>
+                <span class="s2">"chan"</span><span class="p">:</span> <span class="n">chan_binning</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">)</span>
     <span class="p">)</span>
@@ -573,8 +596,8 @@
             <span class="n">scan</span><span class="o">=</span><span class="n">dataarray</span><span class="o">.</span><span class="n">scan</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
             <span class="n">width</span><span class="o">=</span><span class="n">dataarray</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="n">chan_binning</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="o">.</span><span class="n">sortby</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">sortby</span><span class="p">(</span><span class="s2">&quot;chan&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">sortby</span><span class="p">(</span><span class="s2">"time"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">sortby</span><span class="p">(</span><span class="s2">"chan"</span><span class="p">)</span>
     <span class="p">)</span></div>
 
 </pre></div>
@@ -606,8 +629,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -627,8 +650,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
-    <br/>
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
   </p>
 </div>
       
@@ -641,7 +663,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
