@@ -1,7 +1,7 @@
 __all__ = ["otf", "psw"]
 
 # standard library
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from json import dumps
 from logging import DEBUG, getLogger
@@ -45,7 +45,7 @@ LOGGER = getLogger(__name__)
 
 
 @contextmanager
-def set_logger(debug: bool, /) -> Iterator[None]:
+def set_logger(debug: bool, /) -> Generator[None]:
     """Temporarily set the level of the module logger."""
     level = LOGGER.level
 
