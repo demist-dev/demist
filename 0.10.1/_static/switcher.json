@@ -1,0 +1,57 @@
+[
+    {
+        "name": "0.10.1 (latest)",
+        "version": "0.10.1",
+        "url": "https://demist-dev.github.io/demist/"
+    },
+    {
+        "name": "0.10.0",
+        "version": "0.10.0",
+        "url": "https://demist-dev.github.io/demist/0.10.0/"
+    },
+    {
+        "name": "0.9.0",
+        "version": "0.9.0",
+        "url": "https://demist-dev.github.io/demist/0.9.0/"
+    },
+    {
+        "name": "0.8.0",
+        "version": "0.8.0",
+        "url": "https://demist-dev.github.io/demist/0.8.0/"
+    },
+    {
+        "name": "0.7.0",
+        "version": "0.7.0",
+        "url": "https://demist-dev.github.io/demist/0.7.0/"
+    },
+    {
+        "name": "0.6.0",
+        "version": "0.6.0",
+        "url": "https://demist-dev.github.io/demist/0.6.0/"
+    },
+    {
+        "name": "0.5.0",
+        "version": "0.5.0",
+        "url": "https://demist-dev.github.io/demist/0.5.0/"
+    },
+    {
+        "name": "0.4.0",
+        "version": "0.4.0",
+        "url": "https://demist-dev.github.io/demist/0.4.0/"
+    },
+    {
+        "name": "0.3.0",
+        "version": "0.3.0",
+        "url": "https://demist-dev.github.io/demist/0.3.0/"
+    },
+    {
+        "name": "0.2.0",
+        "version": "0.2.0",
+        "url": "https://demist-dev.github.io/demist/0.2.0/"
+    },
+    {
+        "name": "0.1.0",
+        "version": "0.1.0",
+        "url": "https://demist-dev.github.io/demist/0.1.0/"
+    }
+]
