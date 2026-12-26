@@ -16,11 +16,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xarray as xr
-from mpl_toolkits.axes_grid1 import make_axes_locatable
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.figure import Figure
-from ndtools import Any as NDAny, Range as NDRange
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+from ndtools import Any as NDAny
+from ndtools import Range as NDRange
 from tqdm import tqdm
+
+# submodules
+from .. import __version__ as demist_version
+from .io import Array, read
 from .models import (
     fit_background,
     fit_integration,
@@ -28,8 +33,6 @@ from .models import (
     fit_polynomial,
     fit_sparse,
 )
-from .io import Array, read
-from .. import __version__ as demist_version
 
 # type hints
 Range = tuple[float | None, float | None]

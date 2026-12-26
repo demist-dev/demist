@@ -15,6 +15,8 @@ import xarray as xr
 from ndtools import Any, Equatable, Range
 from scipy.ndimage import median_filter
 from sklearn.decomposition import TruncatedSVD
+
+# submodules
 from ..stats import mad, mean
 
 # constants

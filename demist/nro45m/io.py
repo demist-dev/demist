@@ -5,10 +5,12 @@ from os import PathLike
 from typing import Literal, get_args
 
 # dependencies
-import sam45
 import numpy as np
 import pandas as pd
+import sam45
 import xarray as xr
+
+# submodules
 from ..stats import mean
 
 # type hints
