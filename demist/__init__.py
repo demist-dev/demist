@@ -1,11 +1,13 @@
 __all__ = ["cli", "nro45m", "stats"]
-__version__ = "0.10.0"
+__version__ = "0.10.1"
 
 # standard library
 from logging import basicConfig
 
 # dependencies
 from cyclopts import App, Parameter
+
+# submodules
 from . import nro45m, stats
 
 
