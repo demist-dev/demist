@@ -6,9 +6,6 @@ __all__ = [
     "fit_sparse",
 ]
 
-# standard library
-from collections.abc import Sequence
-
 # dependencies
 import numpy as np
 import xarray as xr
@@ -81,21 +78,21 @@ def fit_background(
     )
 
     if model.sizes["time"] > 1:
+        # fmt: off
         return (
-            # fmt: off
             model
             .interp_like(da, kwargs={"fill_value": "extrapolate"})
             .assign_coords(da.coords)
-            # fmt: on
         )
+        # fmt: on
     else:
+        # fmt: off
         return (
-            # fmt: off
             model
             .reindex_like(da, method="nearest")
             .assign_coords(da.coords)
-            # fmt: on
         )
+        # fmt: on
 
 
 def fit_integration(

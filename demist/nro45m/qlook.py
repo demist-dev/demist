@@ -609,7 +609,7 @@ def plot_cumulative_info(
     )
     ax.set_title("Maximum S/N (among analysis ranges)")
     ax.set_xlabel(f"{S_demist.exposure.long_name} [{S_demist.exposure.units}]")
-    ax.set_ylabel(f"Maximum signal-to-noise ratio [1]")
+    ax.set_ylabel("Maximum signal-to-noise ratio [1]")
     ax.set_ylim(1.0, None)
     ax.legend(loc="upper left")
 
@@ -640,18 +640,16 @@ def plot_integrated_info(
         fig, axes = plt.subplots(2, 1, figsize=figsize, sharex=True, sharey=True)
         ncol = 3
 
+    # fmt: off
     alpha_polyfit = (
-        # fmt: off
         S_polyfit.isel(time=-1).sel(chan=S_polyfit.fit_ranges).std()
         / S_demist.noise.isel(time=-1)
-        # fmt: on
     )
     alpha_demist = (
-        # fmt: off
         S_demist.isel(time=-1).sel(chan=S_polyfit.fit_ranges).std()
         / S_demist.noise.isel(time=-1)
-        # fmt: on
     )
+    # fmt: on
     spec_polyfit = S_polyfit.isel(time=-1).swap_dims(chan="frequency")
     spec_demist = S_demist.isel(time=-1).swap_dims(chan="frequency")
 
@@ -662,10 +660,8 @@ def plot_integrated_info(
         color=COLOR_POLYFIT,
         ec="none",
         label=(
-            # fmt: off
             "Achieved "
             rf"($\alpha$ = {alpha_polyfit.mean():.2f} $\pm$ {alpha_polyfit.std():.2f})"
-            # fmt: on
         ),
         step="mid",
     )
@@ -699,10 +695,8 @@ def plot_integrated_info(
         color=COLOR_DEMIST,
         ec="none",
         label=(
-            # fmt: off
             "Achieved "
             rf"($\alpha$ = {alpha_demist.mean():.2f} $\pm$ {alpha_demist.std():.2f})"
-            # fmt: on
         ),
         step="mid",
     )
