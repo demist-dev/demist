@@ -1,8 +1,13 @@
 [
     {
-        "name": "0.10.0 (latest)",
-        "version": "0.10.0",
+        "name": "0.10.1 (latest)",
+        "version": "0.10.1",
         "url": "https://demist-dev.github.io/demist/"
+    },
+    {
+        "name": "0.10.0",
+        "version": "0.10.0",
+        "url": "https://demist-dev.github.io/demist/0.10.0/"
     },
     {
         "name": "0.9.0",

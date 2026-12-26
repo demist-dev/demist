@@ -1,5 +1,5 @@
 __all__ = ["cli", "nro45m", "stats"]
-__version__ = "0.10.0"
+__version__ = "0.10.1"
 
 # standard library
 from logging import basicConfig

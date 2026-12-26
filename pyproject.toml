@@ -1,6 +1,6 @@
 [project]
 name = "demist"
-version = "0.10.0"
+version = "0.10.1"
 description = "DEcomposition of MIxed signals for Single-dish Telescopes"
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
